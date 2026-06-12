@@ -41,20 +41,20 @@ export default function CashFlowStatement() {
             <IconButton sx={{ mr: 2 }}><ArrowBackIcon /></IconButton>
           </Link>
           <Box>
-            <Typography variant="h3">Statement of Cash Flows</Typography>
+            <Typography variant="h3" sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" }, fontWeight: 800, letterSpacing: "-0.5px" }}>Statement of Cash Flows</Typography>
             <Typography variant="body1" color="text.secondary">For the Year Ended Dec 31, {new Date().getFullYear()}</Typography>
           </Box>
         </Box>
 
-        <Card sx={{ p: 4, borderRadius: 4 }}>
+        <Card sx={{ p: { xs: 2, sm: 4 }, borderRadius: 4, border: "1px solid #E2E8F0" }}>
           {/* OPERATING ACTIVITIES */}
-          <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>Cash Flows from Operating Activities</Typography>
+          <Typography variant="h6" sx={{ fontWeight: 700, mb: 2, fontSize: { xs: "1.1rem", sm: "1.25rem" } }}>Cash Flows from Operating Activities</Typography>
           <TableContainer component={Box} sx={{ mb: 4 }}>
             <Table size="small">
               <TableBody>
                 {operatingActivities.map((item, index) => (
                   <TableRow key={index} sx={{ '& td, & th': { border: 0 } }}>
-                    <TableCell sx={{ pl: 4, fontSize: '1rem' }}>{item.name}</TableCell>
+                    <TableCell sx={{ pl: { xs: 2, sm: 4 }, fontSize: '1rem' }}>{item.name}</TableCell>
                     <TableCell align="right" sx={{ fontSize: '1rem', color: item.amount < 0 ? 'error.main' : 'inherit' }}>
                       {item.amount < 0 ? `(₱${Math.abs(item.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })})` : `₱${item.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
                     </TableCell>
@@ -77,7 +77,7 @@ export default function CashFlowStatement() {
               <TableBody>
                 {investingActivities.map((item, index) => (
                   <TableRow key={index} sx={{ '& td, & th': { border: 0 } }}>
-                    <TableCell sx={{ pl: 4, fontSize: '1rem' }}>{item.name}</TableCell>
+                    <TableCell sx={{ pl: { xs: 2, sm: 4 }, fontSize: '1rem' }}>{item.name}</TableCell>
                     <TableCell align="right" sx={{ fontSize: '1rem', color: item.amount < 0 ? 'error.main' : 'inherit' }}>
                       {item.amount < 0 ? `(₱${Math.abs(item.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })})` : `₱${item.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`}
                     </TableCell>
@@ -100,7 +100,7 @@ export default function CashFlowStatement() {
               <TableBody>
                 {financingActivities.map((item, index) => (
                   <TableRow key={index} sx={{ '& td, & th': { border: 0 } }}>
-                    <TableCell sx={{ pl: 4, fontSize: '1rem' }}>{item.name}</TableCell>
+                    <TableCell sx={{ pl: { xs: 2, sm: 4 }, fontSize: '1rem' }}>{item.name}</TableCell>
                     <TableCell align="right" sx={{ fontSize: '1rem', color: item.amount < 0 ? 'error.main' : 'inherit' }}>
                       {item.amount === 0 ? "₱0.00" : (item.amount < 0 ? `(₱${Math.abs(item.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })})` : `₱${item.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}`)}
                     </TableCell>

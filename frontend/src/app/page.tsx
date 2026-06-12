@@ -28,17 +28,19 @@ export default function Home() {
       <Container maxWidth="lg" sx={{ mt: 8, mb: 8, flexGrow: 1 }}>
         <Grid container spacing={4} sx={{ alignItems: "center", mb: 6 }}>
           <Grid size={{ xs: 12, md: 8 }}>
-            <Typography variant="h3" gutterBottom>
+            <Typography variant="h3" gutterBottom sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" }, fontWeight: 800, letterSpacing: "-0.5px" }}>
               {mounted ? <WelcomeMessage /> : "Welcome back, Admin"}
             </Typography>
-            <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400 }}>
+            <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400, fontSize: { xs: "1rem", sm: "1.25rem" } }}>
               Here's an overview of the HOA financials for this period.
             </Typography>
           </Grid>
           <Grid size={{ xs: 12, md: 4 }} sx={{ textAlign: { xs: "left", md: "right" } }}>
-            <Button variant="contained" color="primary" startIcon={<AddIcon />} size="large">
-              New Transaction
-            </Button>
+            <Link href="/journals?new=true" passHref style={{ textDecoration: 'none' }}>
+              <Button variant="contained" color="primary" startIcon={<AddIcon />} size="large">
+                New Transaction
+              </Button>
+            </Link>
           </Grid>
         </Grid>
 

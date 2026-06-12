@@ -38,7 +38,7 @@ export default function ReportsDashboard() {
 
       <Container maxWidth="lg" sx={{ mt: 8, mb: 8, flexGrow: 1 }}>
         <Box sx={{ mb: 6 }}>
-          <Typography variant="h3" gutterBottom>
+          <Typography variant="h3" gutterBottom sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" }, fontWeight: 800, letterSpacing: "-0.5px" }}>
             Financial Reports
           </Typography>
           <Typography variant="body1" color="text.secondary">

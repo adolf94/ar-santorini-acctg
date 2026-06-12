@@ -38,20 +38,20 @@ export default function BalanceSheet() {
             <IconButton sx={{ mr: 2 }}><ArrowBackIcon /></IconButton>
           </Link>
           <Box>
-            <Typography variant="h3">Balance Sheet</Typography>
+            <Typography variant="h3" sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" }, fontWeight: 800, letterSpacing: "-0.5px" }}>Balance Sheet</Typography>
             <Typography variant="body1" color="text.secondary">As of {new Date().toLocaleDateString()}</Typography>
           </Box>
         </Box>
 
-        <Card sx={{ p: 4, borderRadius: 4 }}>
+        <Card sx={{ p: { xs: 2, sm: 4 }, borderRadius: 4, border: "1px solid #E2E8F0" }}>
           {/* ASSETS */}
-          <Typography variant="h5" sx={{ fontWeight: 700, color: "primary.main", mb: 2 }}>Assets</Typography>
+          <Typography variant="h5" sx={{ fontWeight: 700, color: "primary.main", mb: 2, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>Assets</Typography>
           <TableContainer component={Box} sx={{ mb: 4 }}>
             <Table size="small">
               <TableBody>
                 {assets.map((item, index) => (
                   <TableRow key={index} sx={{ '& td, & th': { border: 0 } }}>
-                    <TableCell sx={{ pl: 4, fontSize: '1rem' }}>{item.name}</TableCell>
+                    <TableCell sx={{ pl: { xs: 2, sm: 4 }, fontSize: '1rem' }}>{item.name}</TableCell>
                     <TableCell align="right" sx={{ fontSize: '1rem' }}>₱{item.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</TableCell>
                   </TableRow>
                 ))}
@@ -72,7 +72,7 @@ export default function BalanceSheet() {
               <TableBody>
                 {liabilities.map((item, index) => (
                   <TableRow key={index} sx={{ '& td, & th': { border: 0 } }}>
-                    <TableCell sx={{ pl: 4, fontSize: '1rem' }}>{item.name}</TableCell>
+                    <TableCell sx={{ pl: { xs: 2, sm: 4 }, fontSize: '1rem' }}>{item.name}</TableCell>
                     <TableCell align="right" sx={{ fontSize: '1rem' }}>₱{item.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</TableCell>
                   </TableRow>
                 ))}
@@ -91,7 +91,7 @@ export default function BalanceSheet() {
               <TableBody>
                 {equity.map((item, index) => (
                   <TableRow key={index} sx={{ '& td, & th': { border: 0 } }}>
-                    <TableCell sx={{ pl: 4, fontSize: '1rem' }}>{item.name}</TableCell>
+                    <TableCell sx={{ pl: { xs: 2, sm: 4 }, fontSize: '1rem' }}>{item.name}</TableCell>
                     <TableCell align="right" sx={{ fontSize: '1rem' }}>₱{item.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</TableCell>
                   </TableRow>
                 ))}

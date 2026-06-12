@@ -37,20 +37,20 @@ export default function IncomeStatement() {
             <IconButton sx={{ mr: 2 }}><ArrowBackIcon /></IconButton>
           </Link>
           <Box>
-            <Typography variant="h3">Income Statement</Typography>
+            <Typography variant="h3" sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" }, fontWeight: 800, letterSpacing: "-0.5px" }}>Income Statement</Typography>
             <Typography variant="body1" color="text.secondary">For the Year Ended Dec 31, {new Date().getFullYear()}</Typography>
           </Box>
         </Box>
 
-        <Card sx={{ p: 4, borderRadius: 4 }}>
+        <Card sx={{ p: { xs: 2, sm: 4 }, borderRadius: 4, border: "1px solid #E2E8F0" }}>
           {/* REVENUE */}
-          <Typography variant="h5" sx={{ fontWeight: 700, color: "success.main", mb: 2 }}>Revenues</Typography>
+          <Typography variant="h5" sx={{ fontWeight: 700, color: "success.main", mb: 2, fontSize: { xs: "1.25rem", sm: "1.5rem" } }}>Revenues</Typography>
           <TableContainer component={Box} sx={{ mb: 4 }}>
             <Table size="small">
               <TableBody>
                 {revenues.map((item, index) => (
                   <TableRow key={index} sx={{ '& td, & th': { border: 0 } }}>
-                    <TableCell sx={{ pl: 4, fontSize: '1rem' }}>{item.name}</TableCell>
+                    <TableCell sx={{ pl: { xs: 2, sm: 4 }, fontSize: '1rem' }}>{item.name}</TableCell>
                     <TableCell align="right" sx={{ fontSize: '1rem' }}>₱{item.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</TableCell>
                   </TableRow>
                 ))}
@@ -71,7 +71,7 @@ export default function IncomeStatement() {
               <TableBody>
                 {expenses.map((item, index) => (
                   <TableRow key={index} sx={{ '& td, & th': { border: 0 } }}>
-                    <TableCell sx={{ pl: 4, fontSize: '1rem' }}>{item.name}</TableCell>
+                    <TableCell sx={{ pl: { xs: 2, sm: 4 }, fontSize: '1rem' }}>{item.name}</TableCell>
                     <TableCell align="right" sx={{ fontSize: '1rem' }}>₱{item.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</TableCell>
                   </TableRow>
                 ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { 
   Box, Card, Container, Typography, AppBar, Toolbar, Button, IconButton, Avatar,
   Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper,
@@ -17,6 +17,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import CheckCircleOutlinedIcon from "@mui/icons-material/CheckCircleOutlined";
 import ErrorOutlinedIcon from "@mui/icons-material/ErrorOutlined";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
 interface JournalLine {
   id: string;
@@ -65,7 +66,8 @@ const MOCK_JOURNALS: JournalEntry[] = [
   }
 ];
 
-export default function Journals() {
+function JournalsContent() {
+  const searchParams = useSearchParams();
   const [journals, setJournals] = useState<JournalEntry[]>(MOCK_JOURNALS);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editEntryId, setEditEntryId] = useState<string | null>(null);
@@ -76,6 +78,12 @@ export default function Journals() {
     { accountId: "", amount: 0, isDebit: true },
     { accountId: "", amount: 0, isDebit: false }
   ]);
+
+  useEffect(() => {
+    if (searchParams.get("new") === "true") {
+      handleCreateNew();
+    }
+  }, [searchParams]);
 
   const totalDebits = newLines.filter(l => l.isDebit).reduce((acc, curr) => acc + (Number(curr.amount) || 0), 0);
   const totalCredits = newLines.filter(l => !l.isDebit).reduce((acc, curr) => acc + (Number(curr.amount) || 0), 0);
@@ -112,7 +120,42 @@ export default function Journals() {
   };
 
   const handleSave = () => {
-    // Placeholder logic for MVP
+    if (editEntryId) {
+      // Edit existing
+      setJournals(journals.map(j => {
+        if (j.id === editEntryId) {
+          return {
+            ...j,
+            description: newDesc,
+            reference: newRef,
+            lines: newLines.map((l, i) => ({
+              id: l.id || `L${Date.now()}-${i}`,
+              accountId: l.accountId!,
+              accountName: MOCK_ACCOUNTS.find(a => a.id === l.accountId)?.name || "Unknown",
+              amount: Number(l.amount) || 0,
+              isDebit: l.isDebit!
+            }))
+          };
+        }
+        return j;
+      }));
+    } else {
+      // Create new
+      const entry: JournalEntry = {
+        id: `J${Date.now()}`,
+        date: new Date().toISOString().split("T")[0],
+        description: newDesc,
+        reference: newRef,
+        lines: newLines.map((l, i) => ({
+          id: `L${Date.now()}-${i}`,
+          accountId: l.accountId!,
+          accountName: MOCK_ACCOUNTS.find(a => a.id === l.accountId)?.name || "Unknown",
+          amount: Number(l.amount) || 0,
+          isDebit: l.isDebit!
+        }))
+      };
+      setJournals([entry, ...journals]);
+    }
     setIsDialogOpen(false);
     // Reset form
     setEditEntryId(null);
@@ -126,9 +169,9 @@ export default function Journals() {
 
 
       <Container maxWidth="lg" sx={{ mt: 8, mb: 8, flexGrow: 1 }}>
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 4 }}>
+        <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: { xs: 2.5, sm: 0 }, justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" }, mb: 4 }}>
           <Box>
-            <Typography variant="h3" gutterBottom>
+            <Typography variant="h3" gutterBottom sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" }, fontWeight: 800, letterSpacing: "-0.5px" }}>
               Journal Entries
             </Typography>
             <Typography variant="body1" color="text.secondary">
@@ -140,8 +183,8 @@ export default function Journals() {
           </Button>
         </Box>
 
-        <Card sx={{ borderRadius: 4 }}>
-          <TableContainer component={Paper} elevation={0} sx={{ backgroundColor: "transparent" }}>
+        <Card sx={{ borderRadius: 4, border: "1px solid #E2E8F0" }}>
+          <TableContainer component={Paper} elevation={0} sx={{ backgroundColor: "transparent", overflowX: "auto" }}>
             <Table sx={{ minWidth: 650 }}>
               <TableHead>
                 <TableRow>
@@ -179,8 +222,8 @@ export default function Journals() {
         {/* Create Journal Dialog */}
         <Dialog open={isDialogOpen} onClose={() => setIsDialogOpen(false)} maxWidth="md" fullWidth slotProps={{ paper: { sx: { borderRadius: 3 } } }}>
           <DialogTitle sx={{ fontWeight: 700 }}>{editEntryId ? "Edit Journal Entry" : "Record Journal Entry"}</DialogTitle>
-          <DialogContent dividers>
-            <Grid container spacing={3} sx={{ mb: 4, mt: 1 }}>
+          <DialogContent dividers sx={{ p: { xs: 2, sm: 3 } }}>
+            <Grid container spacing={2} sx={{ mb: 4, mt: 1 }}>
               <Grid size={{ xs: 12, sm: 8 }}>
                 <TextField fullWidth label="Description" value={newDesc} onChange={(e) => setNewDesc(e.target.value)} placeholder="e.g. Monthly Dues" />
               </Grid>
@@ -195,8 +238,9 @@ export default function Journals() {
             </Box>
 
             {newLines.map((line, idx) => (
-              <Grid container spacing={2} key={idx} sx={{ alignItems: "center", mb: 2 }}>
-                <Grid size={{ xs: 12, sm: 5 }}>
+              <Grid container spacing={2} key={idx} sx={{ alignItems: "center", mb: { xs: 3, md: 2 } }}>
+                {/* Account Selector */}
+                <Grid size={{ xs: 10, md: 5 }} sx={{ order: { xs: 1, md: 1 } }}>
                   <FormControl fullWidth size="small">
                     <InputLabel>Account</InputLabel>
                     <Select
@@ -219,7 +263,16 @@ export default function Journals() {
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid size={{ xs: 12, sm: 3 }}>
+
+                {/* Delete Button */}
+                <Grid size={{ xs: 2, md: 1 }} sx={{ display: "flex", justifyContent: "flex-end", order: { xs: 2, md: 4 } }}>
+                  <IconButton onClick={() => handleRemoveLine(idx)} color="error" disabled={newLines.length <= 2}>
+                    <DeleteIcon />
+                  </IconButton>
+                </Grid>
+
+                {/* Debit Input */}
+                <Grid size={{ xs: 6, md: 3 }} sx={{ order: { xs: 3, md: 2 } }}>
                   <TextField 
                     fullWidth 
                     size="small" 
@@ -246,7 +299,9 @@ export default function Journals() {
                     sx={{ opacity: line.isDebit ? 1 : 0.6 }}
                   />
                 </Grid>
-                <Grid size={{ xs: 12, sm: 3 }}>
+
+                {/* Credit Input */}
+                <Grid size={{ xs: 6, md: 3 }} sx={{ order: { xs: 4, md: 3 } }}>
                   <TextField 
                     fullWidth 
                     size="small" 
@@ -272,11 +327,6 @@ export default function Journals() {
                     }}
                     sx={{ opacity: !line.isDebit ? 1 : 0.6 }}
                   />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 1 }}>
-                  <IconButton onClick={() => handleRemoveLine(idx)} color="error" disabled={newLines.length <= 2}>
-                    <DeleteIcon />
-                  </IconButton>
                 </Grid>
               </Grid>
             ))}
@@ -307,5 +357,17 @@ export default function Journals() {
         </Dialog>
       </Container>
     </Box>
+  );
+}
+
+export default function Journals() {
+  return (
+    <Suspense fallback={
+      <Box sx={{ display: "flex", minHeight: "100vh", alignItems: "center", justifyContent: "center", bgcolor: "#F8FAFC" }}>
+        <Typography variant="h6" color="text.secondary">Loading Journals...</Typography>
+      </Box>
+    }>
+      <JournalsContent />
+    </Suspense>
   );
 }

@@ -43,9 +43,9 @@ export default function ChartOfAccounts() {
 
 
       <Container maxWidth="lg" sx={{ mt: 8, mb: 8, flexGrow: 1 }}>
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 4 }}>
+        <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, gap: { xs: 2.5, sm: 0 }, justifyContent: "space-between", alignItems: { xs: "flex-start", sm: "center" }, mb: 4 }}>
           <Box>
-            <Typography variant="h3" gutterBottom>
+            <Typography variant="h3" gutterBottom sx={{ fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" }, fontWeight: 800, letterSpacing: "-0.5px" }}>
               Chart of Accounts
             </Typography>
             <Typography variant="body1" color="text.secondary">
@@ -57,8 +57,8 @@ export default function ChartOfAccounts() {
           </Button>
         </Box>
 
-        <Card sx={{ borderRadius: 4 }}>
-          <TableContainer component={Paper} elevation={0} sx={{ backgroundColor: "transparent" }}>
+        <Card sx={{ borderRadius: 4, border: "1px solid #E2E8F0" }}>
+          <TableContainer component={Paper} elevation={0} sx={{ backgroundColor: "transparent", overflowX: "auto" }}>
             <Table sx={{ minWidth: 650 }}>
               <TableHead>
                 <TableRow>
