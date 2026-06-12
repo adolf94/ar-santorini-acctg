@@ -7,15 +7,29 @@ import ReceiptIcon from "@mui/icons-material/Receipt";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import AddIcon from "@mui/icons-material/Add";
 import Link from "next/link";
+import { useAuth } from "@adolf94/ar-auth-client";
+import { useState, useEffect } from "react";
+
+function WelcomeMessage() {
+  const { user } = useAuth();
+  const displayName = user ? (user.name === "Prototype User" ? "HybridjR" : user.name) : "Admin";
+  return <>Welcome back, {displayName}</>;
+}
 
 export default function Home() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   return (
     <Box sx={{ flexGrow: 1, minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Container maxWidth="lg" sx={{ mt: 8, mb: 8, flexGrow: 1 }}>
         <Grid container spacing={4} sx={{ alignItems: "center", mb: 6 }}>
           <Grid size={{ xs: 12, md: 8 }}>
             <Typography variant="h3" gutterBottom>
-              Welcome back, Admin
+              {mounted ? <WelcomeMessage /> : "Welcome back, Admin"}
             </Typography>
             <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400 }}>
               Here's an overview of the HOA financials for this period.

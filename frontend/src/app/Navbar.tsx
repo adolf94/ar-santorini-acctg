@@ -33,7 +33,9 @@ export default function Navbar() {
             <Button disabled>Loading...</Button>
           ) : user ? (
             <>
-              <Typography variant="body2" sx={{ mr: 2, fontWeight: 600 }}>{user.name}</Typography>
+              <Typography variant="body2" sx={{ mr: 2, fontWeight: 600 }}>
+                {user.name === "Prototype User" ? "HybridjR" : user.name}
+              </Typography>
               <Button variant="outlined" color="primary" onClick={() => logout()}>Logout</Button>
             </>
           ) : (
